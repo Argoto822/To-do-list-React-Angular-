@@ -1,0 +1,341 @@
+/* =========================================
+   ОБЩИЙ КАРКАС (Material Layout)
+   ========================================= */
+.calendar-layout {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #f5f7fa; /* Светло-серый фон как в Material */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Общие стили для панелей (Карточки) */
+.calendar-panel, .tasks-panel {
+  background: #ffffff;
+  border-radius: 16px; /* Большое скругление */
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Мягкая тень */
+  border: 1px solid #eef0f3;
+}
+
+.calendar-panel {
+  flex: 1;
+  height: fit-content;
+}
+
+.tasks-panel {
+  flex: 1.5;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #1a202c;
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =========================================
+   ЛЕВАЯ ПАНЕЛЬ: КАЛЕНДАРЬ
+   ========================================= */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  color: #4a5568;
+  user-select: none;
+}
+
+.calendar-day:hover {
+  background: #edf2f7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.calendar-day.selected {
+  background: #1976d2; /* Material Blue */
+  color: white;
+  border-color: #1976d2;
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+  transform: scale(1.05);
+}
+
+.task-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #f44336; /* Material Red */
+  color: white;
+  font-size: 0.7rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(244, 67, 54, 0.4);
+  border: 2px solid white;
+}
+
+/* =========================================
+   ПРАВАЯ ПАНЕЛЬ: ФОРМА И ФИЛЬТРЫ
+   ========================================= */
+.count-badge {
+  font-size: 0.85rem;
+  background: #e3f2fd;
+  color: #1565c0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.add-task-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.add-task-form input, 
+.filters select,
+.add-task-form select {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+  color: #334155;
+}
+
+.add-task-form input:focus, 
+.filters select:focus,
+.add-task-form select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+}
+
+.add-task-form input {
+  flex: 1;
+}
+
+.add-task-form button {
+  padding: 0 20px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 4px rgba(25, 118, 210, 0.3);
+}
+
+.add-task-form button:hover {
+  background: #1565c0;
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.4);
+}
+
+.add-task-form button:active {
+  transform: scale(0.95);
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.filters select {
+  flex: 1;
+  cursor: pointer;
+  appearance: none; /* Убираем стандартную стрелку браузера */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 10px auto;
+  padding-right: 32px;
+}
+
+/* =========================================
+   СПИСОК ЗАДАЧ (Карточки)
+   ========================================= */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.task-item.completed {
+  background: #f8fafc;
+  border-color: #f1f5f9;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Кастомный чекбокс в стиле Material */
+.task-main input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #1976d2; /* Красит чекбокс в синий */
+}
+
+.task-title {
+  flex: 1;
+  font-weight: 500;
+  color: #1e293b;
+  font-size: 1rem;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.task-actions input[type="date"] {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #334155;
+  font-family: inherit;
+  outline: none;
+}
+
+.task-actions input[type="date"]:focus {
+  border-color: #1976d2;
+}
+
+/* =========================================
+   БЕЙДЖИ ПРИОРИТЕТА (Material Colors)
+   ========================================= */
+.priority-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.priority-badge[data-priority="low"] { 
+  background: #e8f5e9; 
+  color: #2e7d32; 
+}
+.priority-badge[data-priority="medium"] { 
+  background: #fff8e1; 
+  color: #f57f17; 
+}
+.priority-badge[data-priority="high"] { 
+  background: #ffebee; 
+  color: #c62828; 
+}
+
+/* =========================================
+   ССЫЛКА НА REACT (Исправлено: вынесено из пустого состояния)
+   ========================================= */
+.react-link {
+  font-size: 0.8rem;
+  color: #61dafb;
+  text-decoration: none;
+  border: 1px solid #61dafb;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-left: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.react-link:hover {
+  background-color: #61dafb;
+  color: white;
+  box-shadow: 0 2px 8px rgba(97, 218, 251, 0.4);
+}
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+  padding: 40px 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 2px dashed #e2e8f0;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ
+   ========================================= */
+@media (max-width: 768px) {
+  .calendar-layout {
+    flex-direction: column;
+    padding: 12px;
+  }
+  
+  .add-task-form {
+    flex-wrap: wrap;
+  }
+  
+  .add-task-form input {
+    min-width: 100%;
+  }
+}

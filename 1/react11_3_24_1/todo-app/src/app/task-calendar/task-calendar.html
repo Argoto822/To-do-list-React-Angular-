@@ -1,0 +1,98 @@
+<div class="calendar-layout">
+  
+  
+  <div class="calendar-panel">
+    <h2>Календарь на месяц</h2>
+    <div class="calendar-grid">
+      @for (day of calendarDays(); track day) {
+        <div 
+          class="calendar-day" 
+          [class.selected]="day === selectedDate()"
+          (click)="selectDate(day)"
+        >
+          <span class="day-number">{{ day.split('-')[2] }}</span>
+          
+          @if (tasksCountByDate()[day] > 0) {
+            <span class="task-badge">{{ tasksCountByDate()[day] }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  
+  <div class="tasks-panel">
+    <h2>
+      Задачи на {{ selectedDate() }} 
+      <span class="count-badge">Всего: {{ selectedDateTaskCount() }}</span>
+    </h2>
+
+    <div class="add-task-form">
+      <input 
+        type="text" 
+        placeholder="Новая задача..." 
+        [ngModel]="newTaskTitle()" 
+        (ngModelChange)="newTaskTitle.set($event)"
+        (keyup.enter)="addTask()"
+      >
+      <select [ngModel]="newTaskPriority()" (ngModelChange)="newTaskPriority.set($event)">
+        <option value="low">Низкий</option>
+        <option value="medium">Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+      <button (click)="addTask()">+</button>
+    </div>
+
+    <div class="filters">
+      <select [ngModel]="filterPriority()" (ngModelChange)="filterPriority.set($event)">
+        <option value="all">Все приоритеты</option>
+        <option value="low">Низкий</option>
+        <option value="medium">Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+
+      <select [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event)">
+        <option value="all">Все статусы</option>
+        <option value="pending">В процессе</option>
+        <option value="completed">Выполнено</option>
+      </select>
+    </div>
+
+    <ul class="task-list">
+      @for (task of filteredTasks(); track task.id) {
+        <li class="task-item" [class.completed]="task.status === 'completed'">
+          
+          <div class="task-main">
+            <input 
+              type="checkbox" 
+              [checked]="task.status === 'completed'" 
+              (change)="changeStatus(task.id)"
+            >
+            <span class="task-title">{{ task.title }}</span>
+            
+            <span class="priority-badge" [attr.data-priority]="task.priority">
+              {{ task.priority }}
+            </span>
+
+            
+            <a [href]="'http://localhost:5173/task/' + task.id" target="_blank" class="react-link">
+              Открыть в React ↗
+            </a>
+          </div>
+
+          <div class="task-actions">
+            <label>Срок: </label>
+            <input 
+              type="date" 
+              [ngModel]="task.dueDate" 
+              (ngModelChange)="updateDueDate(task.id, $event)"
+            >
+          </div>
+          
+        </li> 
+      } @empty {
+        <p class="empty-state">На эту дату задач нет (или они скрыты фильтрами).</p>
+      }
+    </ul>
+  </div>
+</div>
