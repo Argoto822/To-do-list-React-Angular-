@@ -1,17 +1,15 @@
 <div class="calendar-layout">
-  
-  
   <div class="calendar-panel">
-    <h2>Календарь на месяц</h2>
+    <h2>Календарь</h2>
     <div class="calendar-grid">
       @for (day of calendarDays(); track day) {
-        <div 
-          class="calendar-day" 
+        <div
+          class="calendar-day"
           [class.selected]="day === selectedDate()"
           (click)="selectDate(day)"
+          [routerLink]="['/calendar', day]"
         >
           <span class="day-number">{{ day.split('-')[2] }}</span>
-          
           @if (tasksCountByDate()[day] > 0) {
             <span class="task-badge">{{ tasksCountByDate()[day] }}</span>
           }
@@ -20,19 +18,18 @@
     </div>
   </div>
 
-  
   <div class="tasks-panel">
     <h2>
-      Задачи на {{ selectedDate() }} 
+      Задачи на {{ selectedDate() }}
       <span class="count-badge">Всего: {{ selectedDateTaskCount() }}</span>
     </h2>
 
     <div class="add-task-form">
-      <input 
-        type="text" 
-        placeholder="Новая задача..." 
-        [ngModel]="newTaskTitle()" 
-        (ngModelChange)="newTaskTitle.set($event)"
+      <input
+        type="text"
+        placeholder="Название задачи..."
+        [ngModel]="newTaskTitle()"
+        (ngModelChange)="newTaskTitle.set($event); addTaskError.set('')"
         (keyup.enter)="addTask()"
       >
       <select [ngModel]="newTaskPriority()" (ngModelChange)="newTaskPriority.set($event)">
@@ -40,8 +37,11 @@
         <option value="medium">Средний</option>
         <option value="high">Высокий</option>
       </select>
-      <button (click)="addTask()">+</button>
+      <button (click)="addTask()" type="button">+</button>
     </div>
+    @if (addTaskError()) {
+      <p style="color:#c62828;margin:-12px 0 12px 0;font-size:0.9rem;">{{ addTaskError() }}</p>
+    }
 
     <div class="filters">
       <select [ngModel]="filterPriority()" (ngModelChange)="filterPriority.set($event)">
@@ -61,37 +61,35 @@
     <ul class="task-list">
       @for (task of filteredTasks(); track task.id) {
         <li class="task-item" [class.completed]="task.status === 'completed'">
-          
           <div class="task-main">
-            <input 
-              type="checkbox" 
-              [checked]="task.status === 'completed'" 
+            <input
+              type="checkbox"
+              [checked]="task.status === 'completed'"
               (change)="changeStatus(task.id)"
             >
             <span class="task-title">{{ task.title }}</span>
-            
             <span class="priority-badge" [attr.data-priority]="task.priority">
               {{ task.priority }}
             </span>
-
-            
-            <a [href]="'http://localhost:5173/task/' + task.id" target="_blank" class="react-link">
+            <a [routerLink]="['/task', task.id]" class="react-link" style="border-color:#1976d2;color:#1976d2;">
+              Детали (Angular)
+            </a>
+            <a [href]="'/task/' + task.id" target="_blank" class="react-link">
               Открыть в React ↗
             </a>
           </div>
 
           <div class="task-actions">
-            <label>Срок: </label>
-            <input 
-              type="date" 
-              [ngModel]="task.dueDate" 
+            <label>Дата: </label>
+            <input
+              type="date"
+              [ngModel]="task.dueDate"
               (ngModelChange)="updateDueDate(task.id, $event)"
             >
           </div>
-          
-        </li> 
+        </li>
       } @empty {
-        <p class="empty-state">На эту дату задач нет (или они скрыты фильтрами).</p>
+        <p class="empty-state">Нет задач на выбранную дату (или не подходят фильтры).</p>
       }
     </ul>
   </div>

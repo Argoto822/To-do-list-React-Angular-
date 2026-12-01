@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { TaskCalendarComponent } from './task-calendar/task-calendar'; 
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TaskCalendarComponent], 
-  templateUrl: './app.html',        
-  styleUrl: './app.css'             
+  imports: [RouterOutlet, RouterLink],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
   title = 'task-calendar';

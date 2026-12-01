@@ -77,7 +77,7 @@ export default function Home() {
         <h3 style={{ marginTop: 0 }}>Интеграция с Angular</h3>
         <p>Перейдите в календарь, чтобы увидеть задачи по датам и управлять ими:</p>
         <a 
-          href="http://localhost:4200" 
+          href="/angular/calendar"
           style={{ 
             display: 'inline-block', 
             padding: '10px 20px', 
@@ -90,6 +90,21 @@ export default function Home() {
         >
           Открыть Angular Календарь ↗
         </a>
+        <Link
+          to="/tasks"
+          style={{
+            display: 'inline-block',
+            marginLeft: 12,
+            padding: '10px 20px',
+            background: '#1976d2',
+            color: 'white',
+            textDecoration: 'none',
+            borderRadius: '5px',
+            fontWeight: 'bold'
+          }}
+        >
+          Открыть общие задачи →
+        </Link>
       </section>
       
 

@@ -1,0 +1,25 @@
+<div style="padding:16px;font-family:Arial,sans-serif;max-width:720px;margin:0 auto;">
+  <h2>Детали задачи (Angular)</h2>
+
+  @if (task()) {
+    <div style="border:2px solid #1976d2;padding:16px;border-radius:8px;">
+      <p><strong>ID:</strong> {{ task()!.id }}</p>
+      <p><strong>Название:</strong> {{ task()!.title }}</p>
+      <p><strong>Дата:</strong> {{ task()!.dueDate }}</p>
+      <p><strong>Приоритет:</strong> {{ task()!.priority }}</p>
+      <p><strong>Статус:</strong> {{ task()!.status }}</p>
+      <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a [routerLink]="['/calendar']" style="color:#1976d2;">← В календарь</a>
+        <a [href]="'/task/' + task()!.id" target="_blank" style="color:#1976d2;">Открыть в React ↗</a>
+      </div>
+    </div>
+  } @else if (notFound()) {
+    <div style="border:2px solid #c62828;padding:16px;border-radius:8px;color:#c62828;">
+      <h3>Задача не найдена</h3>
+      <p>Проверьте ID в URL.</p>
+      <a [routerLink]="['/calendar']" style="color:#1976d2;">← В календарь</a>
+    </div>
+  } @else {
+    <p>Загрузка...</p>
+  }
+</div>
